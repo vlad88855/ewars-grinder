@@ -1,0 +1,15 @@
+# docker compose run --rm grinder python -m grinder --login   # перший вхід (код з Telegram)
+# docker compose up -d                                        # запуск у фоні
+# docker compose logs -f                                      # дивитись лог
+# docker compose stop                                         # м'яка зупинка
+services:
+  grinder:
+    build: .
+    restart: on-failure
+    stop_grace_period: 60s
+    environment:
+      TZ: Europe/Kyiv          # часовий пояс для логів — змініть, якщо треба
+    volumes:
+      - ./data:/data           # config.yaml, .env, grinder.session, state.json, grinder.log
+    stdin_open: true
+    tty: true

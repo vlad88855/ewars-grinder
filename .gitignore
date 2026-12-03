@@ -1,0 +1,43 @@
+.env
+*.session
+*.session-journal
+state.json
+state.json.tmp
+grinder.log
+config.yaml
+STOP
+PAUSE
+__pycache__/
+grinder.log.*
+bot_chat.log*
+bot_live.jsonl
+grinder.lock
+grinder-backup-*.zip
+*.bak
+.venv/
+data/
+battles/
+archive/
+
+# terraform (deploy/oci)
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+
+# логи, архіви й локальні налаштування
+*.log
+*.zip
+.pytest_cache/
+.claude/settings.local.json
+
+# особисте: нотатки агента, аналіз гравців, симулятори боїв — у репозиторій не йде
+CLAUDE.md
+tools/
+docs/HANDOFF.md
+docs/LIBRARY.md
+docs/BATTLES.md
+docs/LAND.md
+docs/NAVAL.md
+docs/NIGHT_CHECK.md

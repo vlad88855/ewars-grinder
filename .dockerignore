@@ -1,0 +1,16 @@
+.venv
+data
+tests
+__pycache__
+*.session
+*.session-journal
+.env
+config.yaml
+state.json
+grinder.log*
+bot_chat.log*
+grinder-backup-*.zip
+archive
+.terraform
+*.tfstate*
+*.tfvars

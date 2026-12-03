@@ -1,0 +1,25 @@
+# systemd-сервіс: гріндер працює у фоні, стартує після перезавантаження сервера,
+# перезапускається після падіння. Встановлення — див. DEPLOY.md.
+[Unit]
+Description=EWars grinder (Telegram)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=grinder
+WorkingDirectory=/opt/ewars-grinder
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/ewars-grinder/.venv/bin/python -m grinder
+# Сам зупинився (!stop, STOP, ліміт помилок) → код 0 → НЕ перезапускається.
+# Упав або зник зв'язок → перезапуск через хвилину.
+Restart=on-failure
+RestartSec=60
+# код 2 = помилка налаштувань (немає ключів тощо) — перезапуск не допоможе
+RestartPreventExitStatus=2
+# systemctl stop → SIGTERM → гріндер доробляє крок, закриває вікно гри, зберігає стан
+KillSignal=SIGTERM
+TimeoutStopSec=60
+
+[Install]
+WantedBy=multi-user.target

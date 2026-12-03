@@ -1,0 +1,9 @@
+#cloud-config
+# Виконується один раз при першому старті VM. Лише системні пакети й часовий пояс:
+# код, .env і сесію Telegram ви переносите самі через scp (див. DEPLOY.md, варіант А).
+package_update: true
+packages:
+  - python3
+  - python3-venv
+  - unzip
+timezone: Europe/Kyiv

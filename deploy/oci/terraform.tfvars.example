@@ -1,0 +1,13 @@
+# Скопіюйте у terraform.tfvars і впишіть свої значення. terraform.tfvars у реліз і git не потрапляє.
+region           = "eu-frankfurt-1"
+tenancy_ocid     = "ocid1.tenancy.oc1..aaaa..."
+compartment_ocid = "ocid1.compartment.oc1..aaaa..."
+my_ip_cidr       = "203.0.113.10/32"
+
+# необов'язкові (тут — значення за замовчуванням)
+# oci_profile         = "DEFAULT"
+# ssh_public_key_path = "~/.ssh/id_ed25519.pub"
+# shape               = "VM.Standard.A1.Flex"   # або "VM.Standard.E2.1.Micro"
+# ocpus               = 1
+# memory_gb           = 6
+# ad_number           = 1
